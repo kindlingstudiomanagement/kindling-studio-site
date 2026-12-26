@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kindling Studio</title>
+<meta name="claude:search" content="A one-page website for a small web design studio called Kindling Studio, with three working concept sites for made-up businesses: a café with order-ahead and a cart, a mechanic with a booking request form, and a barber with step-by-step online booking. Deep green with ember orange and illustrated scenes. A freelance web designer's portfolio and landing page with an enquiry form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--green:#183A2B;--ember:#F2602C;--spark:#FFB347;--paper:light-dark(#F6F4EF,#101a15);--ink:light-dark(#18211c,#ECEFE9);--muted:light-dark(#4d5a52,#a9b5ad);--card:light-dark(#fff,#16241d);--line:light-dark(#dfe3dc,#2a3a31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--spark);outline-offset:3px}
+.view[hidden]{display:none}
+
+/* studio */
+nav.top{background:var(--green);color:#F3F1EA}
+nav.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:16px;flex-wrap:wrap}
+.logo{font-family:Syne;font-weight:800;font-size:20px;display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px var(--spark)}
+nav.top ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav.top ul a{text-decoration:none;opacity:.85}nav.top ul a:hover{opacity:1}
+.hero{background:var(--green);color:#F3F1EA;padding:40px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,58px);margin-bottom:18px}
+.hero p{font-size:18px;max-width:34em;color:#d6ddd6;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ember);color:#fff;font-weight:700;text-decoration:none;border:0}
+.btn.ghost{background:transparent;border:1.5px solid #f3f1ea66;color:#F3F1EA;margin-left:10px}
+.art svg{width:100%;height:auto;display:block}
+section{padding:72px 0}
+.kicker{color:var(--ember);font-weight:700;margin:0 0 8px}
+h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:28px;max-width:16em}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card h3{font-size:21px;margin:14px 0 8px}.card p{margin:0;color:var(--muted)}
+.ico{width:44px;height:44px;border-radius:12px;background:light-dark(#fde6dc,#3a2318);display:grid;place-items:center}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps li{position:relative;padding-top:58px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;font:800 18px Syne;display:grid;place-items:center}
+.steps b{display:block;font-family:Syne;font-size:20px;margin-bottom:6px}.steps span{color:var(--muted)}
+.band{background:var(--green);color:#F3F1EA}.band h2{color:#fff;margin-bottom:10px}.band .sub{color:#cfd8d0;margin:0 0 28px;max-width:40em}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.thumb{display:block;text-decoration:none;color:#F3F1EA}
+.shot{border-radius:14px;overflow:hidden;box-shadow:0 14px 34px #0007;transition:transform .2s}
+.thumb:hover .shot{transform:translateY(-4px)}
+.bar{height:18px;background:#e9e9e9;display:flex;gap:5px;align-items:center;padding:0 8px}.bar i{width:7px;height:7px;border-radius:50%;background:#bbb}
+.shot svg{display:block;width:100%;height:auto}
+.thumb h3{font-size:20px;margin:14px 0 2px}.thumb span{color:#cfd8d0;font-size:15px}
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.contact .intro p{color:var(--muted);margin:0 0 14px;max-width:30em}
+form.enq{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font:16px "DM Sans";padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);width:100%;min-height:46px}
+textarea{min-height:100px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.hp{position:absolute;left:-9999px}
+.ok{display:none;border-radius:12px;padding:14px 16px;background:light-dark(#e6f2ea,#1d3328)}
+.err{color:#c0392b;font-size:14px;min-height:1em;margin:0}
+.note{font-size:13px;color:var(--muted);margin:0}
+footer.studio{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* shared concept */
+.ribbon{background:#183A2B;color:#F3F1EA;font:14px "DM Sans"}
+.ribbon .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:44px}
+.ribbon a{color:#FFB347;font-weight:700;text-decoration:none}
+.c-nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:14px;flex-wrap:wrap}
+.c-nav .brand{font-size:22px;font-weight:700}
+.c-nav nav{display:flex;gap:6px;flex-wrap:wrap}
+.lnk{background:none;border:0;padding:10px 12px;border-radius:10px;color:inherit;min-height:44px}
+.lnk:hover{background:#0001}
+.c-hero{padding:44px 0 56px}
+.c-hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.c-hero h1{font-size:clamp(38px,6vw,62px);margin:0 0 16px}
+.c-hero p{font-size:18px;margin:0 0 24px;max-width:30em}
+.c-hero svg{width:100%;height:auto;display:block;border-radius:24px}
+.c-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;border:0}
+.c-btn.out{background:transparent!important;border:2px solid currentColor;color:inherit!important;margin-left:8px}
+.c-sec{padding:60px 0}
+.c-sec h2{margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:8px 16px;min-height:44px;opacity:.75}
+.chip[aria-pressed=true]{opacity:1;background:var(--acc);border-color:var(--acc);color:var(--on)}
+.chip:disabled{opacity:.25;text-decoration:line-through;cursor:not-allowed}
+.demo{font-size:13px;opacity:.7;margin:10px 0 0}
+.done{border-radius:18px;padding:24px;display:grid;gap:10px}
+.done h3{font-size:26px}
+.c-foot{padding:28px 0;font-size:14px;opacity:.85}
+.c-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.c-site input,.c-site select,.c-site textarea{background:var(--fld);color:inherit;border-color:var(--fldb)}
+
+/* café */
+.cafe{--acc:#C8553D;--on:#fff;--fld:#fffaf4;--fldb:#d9c2a8;background:#F4E9DC;color:#3E2016;font-family:"DM Sans"}
+.cafe h1,.cafe h2,.cafe .brand,.cafe h3{font-family:Fraunces,serif;font-weight:600;color:#5B2E1F}
+.cafe .c-btn{background:#C8553D;color:#fff}
+.cafe .alt{background:#EBDAC6}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:20px}
+.item{background:#fffaf4;border-radius:18px;padding:16px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;box-shadow:0 2px 0 #e0cbb2}
+.item svg{width:72px;height:72px;display:block}
+.item b{display:block;font-size:17px}.item small{display:block;opacity:.75;line-height:1.35}
+.item .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+.add{background:#5B2E1F;color:#fff;border:0;border-radius:999px;min-height:40px;padding:0 16px;font-weight:700}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:40px;height:40px;border-radius:50%;border:1.5px solid #5B2E1F;background:transparent;color:#5B2E1F;font-weight:700}
+.cartbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));display:flex;justify-content:space-between;align-items:center;gap:12px;background:#5B2E1F;color:#fff;border:0;border-radius:999px;padding:0 22px;min-height:56px;box-shadow:0 10px 30px #0005;z-index:20}
+.cartbar[hidden]{display:none}
+.sheet{position:fixed;inset:0;background:#0007;display:grid;place-items:end center;z-index:30}
+.sheet[hidden]{display:none}
+.panel{background:#F4E9DC;color:#3E2016;width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px}
+.panel header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.x{border:0;background:#0001;width:44px;height:44px;border-radius:50%;font-size:20px;color:inherit}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed #c9ad8e}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:19px;margin:14px 0}
+.panel form{display:grid;gap:12px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;max-width:380px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+
+/* garage */
+.gar{--acc:#7BD389;--on:#10201a;--fld:#1E2A33;--fldb:#3a4f5e;background:#162028;color:#E8EEF2}
+.gar h1,.gar h2,.gar .brand,.gar h3{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-weight:600}
+.gar .c-btn{background:#7BD389;color:#10201a}
+.gar .alt{background:#1E2A33}
+.gar .lnk:hover{background:#fff1}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.svc article{background:#24343f;border-radius:16px;padding:20px;display:grid;gap:6px;align-content:start}
+.svc b{font-size:19px}.svc .p{color:#7BD389;font-weight:700}
+.svc button{justify-self:start;margin-top:6px;background:transparent;border:1.5px solid #7BD389;color:#7BD389;border-radius:999px;min-height:42px;padding:0 16px;font-weight:700}
+.gform{background:#1E2A33;border-radius:20px;padding:24px;display:grid;gap:16px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.checks label{display:flex;gap:10px;align-items:center;font-weight:500;background:#24343f;border-radius:12px;padding:10px 12px;min-height:46px}
+.checks input{width:20px;height:20px;min-height:0;accent-color:#7BD389}
+.gar .done{background:#24343f}
+
+/* barber */
+.barb{--acc:#111;--on:#fff;--fld:#fff;--fldb:#ccc;background:#F7F7F5;color:#111}
+.barb h1,.barb h2,.barb .brand,.barb h3{font-family:Oswald,sans-serif;letter-spacing:.03em;font-weight:600;text-transform:uppercase}
+.barb .c-btn{background:#B3242B;color:#fff}
+.barb .alt{background:#111;color:#F7F7F5}
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 40px}
+.plist div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #fff3}
+.plist small{opacity:.65;display:block}
+.plist button{background:#B3242B;color:#fff;border:0;border-radius:999px;min-height:40px;padding:0 14px;font-weight:700}
+.booker{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.step{background:#fff;border:1px solid #e3e3e0;border-radius:18px;padding:20px;margin-bottom:14px}
+.step h3{font-size:18px;margin-bottom:12px}
+.svcpick{display:grid;gap:8px}
+.svcpick button{display:flex;justify-content:space-between;gap:10px;text-align:left;border:1.5px solid #ddd;background:#fff;color:#111;border-radius:12px;padding:12px 14px;min-height:48px}
+.svcpick button[aria-pressed=true]{border-color:#111;background:#111;color:#fff}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.times .chip{border-radius:10px;padding:8px 6px}
+.summary{position:sticky;top:16px;background:#111;color:#F7F7F5;border-radius:18px;padding:22px;display:grid;gap:12px}
+.summary dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.summary dt{opacity:.6}.summary dd{margin:0;font-weight:500}
+.summary input{background:#222;color:#fff;border-color:#444}
+.barb .done{background:#111;color:#fff}
+
+@media(max-width:860px){.hero .wrap,.contact,.c-hero .wrap,.split,.booker{grid-template-columns:minmax(0,1fr)}.grid3,.work,.svc,.plist{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.art{order:-1;max-width:440px}.summary{position:static}}
+@media(max-width:480px){.steps,.two,.checks{grid-template-columns:minmax(0,1fr)}.btn.ghost,.c-btn.out{margin:10px 0 0}nav.top ul{gap:14px;font-size:15px}}
+@media(prefers-reduced-motion:no-preference){.fly{animation:rise 3.2s ease-in-out infinite}.fly.b{animation-delay:1s}.fly.c{animation-delay:2s}@keyframes rise{50%{transform:translateY(-10px)}}.glow{animation:flick 1.8s ease-in-out infinite}@keyframes flick{50%{opacity:.75}}.steam{animation:steam 3s ease-in-out infinite}@keyframes steam{50%{opacity:.25;transform:translateY(-6px)}}}
+@media(prefers-reduced-motion:reduce){.shot{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3DC"/><stop offset="1" stop-color="#F9D9A8"/></linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9b4ad"/><stop offset=".5" stop-color="#eeeae4"/><stop offset="1" stop-color="#a7a29b"/></linearGradient>
+    <linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE6A8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gfloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22313b"/><stop offset="1" stop-color="#121a21"/></linearGradient>
+    <linearGradient id="car" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BE3A6"/><stop offset="1" stop-color="#4FAE62"/></linearGradient>
+    <linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe8ec"/><stop offset=".6" stop-color="#b9c8cf"/><stop offset="1" stop-color="#9fb2bb"/></linearGradient>
+    <pattern id="check" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f3f3f0"/><rect width="20" height="20" fill="#1a1a1a"/><rect x="20" y="20" width="20" height="20" fill="#1a1a1a"/></pattern>
+    <pattern id="stripe" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="40" height="40" fill="#fff"/><rect width="10" height="40" fill="#B3242B"/><rect x="20" width="10" height="40" fill="#1F3F8A"/></pattern>
+  </defs>
+
+  <symbol id="art-cafe" viewBox="0 0 600 440">
+    <rect width="600" height="440" fill="#E7D3BD"/>
+    <path d="M60 40h200v200H60z" fill="#d9c0a3"/><path d="M76 240V120a84 84 0 0 1 168 0v120z" fill="url(#win)"/><path d="M160 36v204M76 160h168" stroke="#c8a785" stroke-width="6"/>
+    <g fill="#5d8a5a"><ellipse cx="98" cy="214" rx="20" ry="10"/><ellipse cx="116" cy="200" rx="18" ry="9" transform="rotate(-30 116 200)"/><ellipse cx="86" cy="196" rx="16" ry="8" transform="rotate(35 86 196)"/></g><path d="M88 222h24l-4 20H92z" fill="#C8553D"/>
+    <g transform="translate(420 70)"><ellipse rx="30" ry="22" fill="#5B2E1F"/><circle cx="22" cy="-12" r="13" fill="#5B2E1F"/><path d="M33-13l14 4-14 4z" fill="#C8553D"/><path d="M-28 0l-22-8 6 14z" fill="#5B2E1F"/><circle cx="25" cy="-14" r="2.4" fill="#F4E9DC"/></g>
+    <text x="420" y="122" text-anchor="middle" font-family="Fraunces,serif" font-size="22" fill="#5B2E1F">Little Wren</text>
+    <path d="M330 0v40M470 0v40" stroke="#3E2016" stroke-width="3"/><path d="M310 40h40l10 26h-60zM450 40h40l10 26h-60z" fill="#3E2016"/><path d="M300 66h60l50 220H250zM440 66h60l50 220H390z" fill="url(#lamp)" opacity=".5"/>
+    <rect x="0" y="286" width="600" height="154" fill="#6B3A26"/><rect x="0" y="276" width="600" height="16" fill="#3E2016"/><g stroke="#5a301f" stroke-width="3"><path d="M0 330h600M0 380h600"/></g>
+    <rect x="300" y="186" width="150" height="90" rx="10" fill="url(#chrome)"/><rect x="300" y="176" width="150" height="16" rx="6" fill="#3a3a3a"/><rect x="318" y="226" width="34" height="18" rx="4" fill="#2b2b2b"/><rect x="398" y="226" width="34" height="18" rx="4" fill="#2b2b2b"/><circle cx="375" cy="206" r="10" fill="#fff" stroke="#888" stroke-width="3"/><path d="M375 206l5-5" stroke="#C8553D" stroke-width="2"/>
+    <path d="M325 254h22l-3 20h-16zM405 254h22l-3 20h-16z" fill="#fff"/>
+    <g class="steam" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M336 248c-6-10 6-14 0-24"/><path d="M416 248c-6-10 6-14 0-24"/></g>
+    <ellipse cx="520" cy="272" rx="60" ry="8" fill="#e9e3da"/><path d="M516 272v-40h8v40z" fill="#cfc8bd"/><ellipse cx="520" cy="232" rx="54" ry="7" fill="#f4efe8"/>
+    <g fill="#D99A4E" stroke="#a86a2e" stroke-width="2"><path d="M480 228c6-22 34-22 40 0-12-6-28-6-40 0z"/><path d="M522 228c6-22 34-22 40 0-12-6-28-6-40 0z"/><path d="M500 214c6-20 30-20 36 0-11-5-25-5-36 0z"/></g>
+    <g transform="translate(150 252)"><path d="M0 0h60l-6 26H6z" fill="#fff"/><path d="M60 6h10a8 8 0 0 1 0 16h-8" fill="none" stroke="#fff" stroke-width="5"/><ellipse cx="30" cy="2" rx="28" ry="5" fill="#8B5A3C"/></g>
+    <rect x="40" y="250" width="80" height="28" rx="4" fill="#3E2016"/><text x="80" y="270" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#F4E9DC">FLAT WHITE $5</text>
+  </symbol>
+
+  <symbol id="art-garage" viewBox="0 0 600 440">
+    <rect width="600" height="440" fill="#1b262f"/>
+    <g stroke="#253542" stroke-width="10"><path d="M0 30h600M0 60h600M0 90h600M0 120h600"/></g>
+    <rect x="0" y="0" width="600" height="14" fill="#7BD389" opacity=".9"/>
+    <rect x="0" y="300" width="600" height="140" fill="url(#gfloor)"/><path d="M0 300h600" stroke="#F2C94C" stroke-width="6" stroke-dasharray="30 20"/>
+    <rect x="40" y="150" width="150" height="110" rx="8" fill="#24343f"/><g fill="#9fb0bc"><rect x="56" y="166" width="10" height="70" rx="5"/><rect x="76" y="166" width="10" height="56" rx="5"/><circle cx="111" cy="176" r="12" fill="none" stroke="#9fb0bc" stroke-width="7"/><rect x="106" y="186" width="10" height="56" rx="5"/><rect x="136" y="166" width="38" height="10" rx="5"/><rect x="136" y="186" width="30" height="10" rx="5"/><rect x="136" y="206" width="34" height="10" rx="5"/></g>
+    <g fill="#0f171d" stroke="#2f4250" stroke-width="6"><ellipse cx="520" cy="372" rx="44" ry="16"/><ellipse cx="520" cy="348" rx="44" ry="16"/><ellipse cx="520" cy="324" rx="44" ry="16"/></g>
+    <rect x="230" y="250" width="12" height="70" fill="#F2C94C"/><rect x="440" y="250" width="12" height="70" fill="#F2C94C"/><rect x="216" y="246" width="250" height="12" rx="4" fill="#d8b23c"/>
+    <path d="M250 216l34-46h122l48 46z" fill="url(#car)"/><rect x="232" y="206" width="240" height="40" rx="16" fill="#5fbf70"/>
+    <path d="M292 176h50v36h-66zM350 176h52l28 36h-80z" fill="#cfeed5"/>
+    <circle cx="282" cy="246" r="26" fill="#0f171d"/><circle cx="282" cy="246" r="11" fill="#9fb0bc"/><circle cx="424" cy="246" r="26" fill="#0f171d"/><circle cx="424" cy="246" r="11" fill="#9fb0bc"/>
+    <rect x="460" y="212" width="12" height="10" rx="3" fill="#FFE9A8"/>
+    <g transform="translate(110 360) rotate(-20)"><rect x="-6" y="-46" width="12" height="80" rx="6" fill="#E8EEF2"/><path d="M-20-52a20 20 0 1 1 40 0l-10 6v-14h-20v14z" fill="#E8EEF2"/></g>
+    <text x="330" y="70" text-anchor="middle" font-family="Oswald,sans-serif" font-size="40" fill="#E8EEF2" letter-spacing="3">GUMLEAF GARAGE</text>
+    <path d="M270 82h120" stroke="#7BD389" stroke-width="4"/>
+  </symbol>
+
+  <symbol id="art-barber" viewBox="0 0 600 440">
+    <rect width="600" height="440" fill="#ECE7E1"/>
+    <rect y="320" width="600" height="120" fill="url(#check)"/>
+    <rect x="0" y="300" width="600" height="20" fill="#1a1a1a"/>
+    <rect x="170" y="40" width="250" height="200" rx="100" fill="#3b2a20"/><rect x="182" y="52" width="226" height="176" rx="88" fill="url(#mirror)"/><path d="M220 80l60-20M232 110l90-36" stroke="#fff" stroke-width="6" opacity=".45" stroke-linecap="round"/>
+    <rect x="160" y="246" width="270" height="12" rx="4" fill="#3b2a20"/>
+    <g fill="#1F3F8A"><rect x="190" y="222" width="18" height="24" rx="4"/></g><rect x="216" y="214" width="16" height="32" rx="4" fill="#B3242B"/><rect x="380" y="226" width="22" height="20" rx="4" fill="#2b2b2b"/>
+    <rect x="490" y="70" width="44" height="190" rx="22" fill="url(#stripe)" stroke="#ccc" stroke-width="4"/><rect x="484" y="56" width="56" height="20" rx="10" fill="#cfcfcf"/><rect x="484" y="254" width="56" height="20" rx="10" fill="#cfcfcf"/>
+    <rect x="245" y="372" width="100" height="18" rx="6" fill="#9a9a9a"/><rect x="286" y="330" width="18" height="46" fill="#bdbdbd"/>
+    <path d="M220 250h150a10 10 0 0 1 10 10v60H210v-60a10 10 0 0 1 10-10z" fill="#B3242B"/><rect x="232" y="160" width="126" height="100" rx="20" fill="#B3242B"/><rect x="250" y="140" width="90" height="26" rx="12" fill="#1a1a1a"/>
+    <rect x="196" y="268" width="30" height="16" rx="6" fill="#1a1a1a"/><rect x="364" y="268" width="30" height="16" rx="6" fill="#1a1a1a"/>
+    <rect x="200" y="318" width="190" height="16" rx="6" fill="#1a1a1a"/>
+    <text x="78" y="120" text-anchor="middle" font-family="Oswald,sans-serif" font-size="30" fill="#111">SHARP</text><text x="78" y="152" text-anchor="middle" font-family="Oswald,sans-serif" font-size="30" fill="#B3242B">CORNER</text><path d="M38 166h80" stroke="#111" stroke-width="3"/>
+  </symbol>
+
+  <symbol id="ic-cup" viewBox="0 0 72 72"><circle cx="36" cy="36" r="36" fill="#EBDAC6"/><path d="M18 30h32l-3 22a6 6 0 0 1-6 5H27a6 6 0 0 1-6-5z" fill="#fff"/><path d="M50 34h4a6 6 0 0 1 0 12h-5" fill="none" stroke="#fff" stroke-width="4"/><ellipse cx="34" cy="31" rx="15" ry="3.5" fill="#8B5A3C"/><path d="M29 30c3-3 7-3 10 0-3 2-7 2-10 0z" fill="#EBDAC6"/></symbol>
+  <symbol id="ic-toast" viewBox="0 0 72 72"><circle cx="36" cy="36" r="36" fill="#EBDAC6"/><ellipse cx="36" cy="46" rx="26" ry="9" fill="#fff"/><path d="M18 40c0-14 36-14 36 0z" fill="#D9A15A"/><path d="M22 39c2-8 26-8 28 0z" fill="#8DBB5E"/><circle cx="30" cy="35" r="2.5" fill="#fff"/><circle cx="40" cy="34" r="2.5" fill="#fff"/><circle cx="36" cy="38" r="1.6" fill="#C8553D"/></symbol>
+  <symbol id="ic-plate" viewBox="0 0 72 72"><circle cx="36" cy="36" r="36" fill="#EBDAC6"/><circle cx="36" cy="38" r="22" fill="#fff"/><circle cx="30" cy="34" r="7" fill="#fff" stroke="#eee"/><circle cx="30" cy="34" r="3.5" fill="#F2B632"/><path d="M38 30c6-2 12 2 10 8-6 0-10-3-10-8z" fill="#C8553D"/><rect x="26" y="44" width="20" height="6" rx="3" fill="#D9A15A"/></symbol>
+  <symbol id="ic-bowl" viewBox="0 0 72 72"><circle cx="36" cy="36" r="36" fill="#EBDAC6"/><path d="M14 36h44a22 18 0 0 1-44 0z" fill="#fff"/><ellipse cx="36" cy="36" rx="22" ry="5" fill="#f7f1ea"/><circle cx="28" cy="34" r="3" fill="#7a3b8f"/><circle cx="36" cy="33" r="3" fill="#C8553D"/><circle cx="44" cy="35" r="3" fill="#7a3b8f"/></symbol>
+  <symbol id="ic-sandwich" viewBox="0 0 72 72"><circle cx="36" cy="36" r="36" fill="#EBDAC6"/><path d="M16 46l20-24 20 24z" fill="#E8C27E"/><path d="M19 44l17-20 17 20z" fill="#8DBB5E"/><path d="M22 46l14-17 14 17z" fill="#F0D9A0"/><path d="M16 46h40" stroke="#C99A4E" stroke-width="4"/></symbol>
+  <symbol id="ic-croissant" viewBox="0 0 72 72"><circle cx="36" cy="36" r="36" fill="#EBDAC6"/><path d="M14 44c4-22 40-22 44 0-14-8-30-8-44 0z" fill="#D99A4E" stroke="#a86a2e" stroke-width="2"/><path d="M28 30l4 12M36 28v14M44 30l-4 12" stroke="#a86a2e" stroke-width="2"/></symbol>
+  <symbol id="ic-loaf" viewBox="0 0 72 72"><circle cx="36" cy="36" r="36" fill="#EBDAC6"/><rect x="16" y="28" width="40" height="20" rx="8" fill="#8B5A3C"/><rect x="20" y="32" width="10" height="12" rx="3" fill="#C9935F"/><rect x="33" y="32" width="10" height="12" rx="3" fill="#C9935F"/><path d="M48 32v12" stroke="#C9935F" stroke-width="4"/></symbol>
+</svg>
+
+<!-- ============ STUDIO HOME ============ -->
+<div class="view" id="home">
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#top"><i></i>Kindling Studio</a>
+  <ul><li><a href="#what">What you get</a></li><li><a href="#how">How it works</a></li><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Small websites that get local businesses found.</h1>
+    <p>Kindling Studio builds simple, fast sites for cafes, tradies, barbers and shops that only have a Facebook page. Your menu, hours and bookings in one place people can find on Google.</p>
+    <a class="btn" href="#contact">Get a free mock-up</a><a class="btn ghost" href="#work">See concept sites</a>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 480 400">
+      <defs><radialGradient id="g" cx="50%" cy="75%" r="55%"><stop offset="0" stop-color="#FFB347" stop-opacity=".55"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="240" cy="330" rx="220" ry="90" fill="url(#g)" class="glow"/>
+      <g class="fly"><rect x="70" y="60" width="120" height="84" rx="10" fill="#F3F1EA"/><rect x="70" y="60" width="120" height="18" rx="10" fill="#22503b"/><circle cx="82" cy="69" r="3" fill="#F2602C"/><circle cx="92" cy="69" r="3" fill="#FFB347"/><rect x="82" y="88" width="60" height="8" rx="4" fill="#183A2B"/><rect x="82" y="102" width="92" height="6" rx="3" fill="#c9d1c9"/><rect x="82" y="114" width="78" height="6" rx="3" fill="#c9d1c9"/><rect x="82" y="126" width="36" height="10" rx="5" fill="#F2602C"/></g>
+      <g class="fly b"><rect x="300" y="36" width="110" height="78" rx="10" fill="#F3F1EA"/><rect x="300" y="36" width="110" height="16" rx="10" fill="#22503b"/><circle cx="311" cy="44" r="3" fill="#F2602C"/><rect x="312" y="62" width="40" height="40" rx="6" fill="#FFB347"/><rect x="360" y="64" width="38" height="6" rx="3" fill="#183A2B"/><rect x="360" y="76" width="30" height="6" rx="3" fill="#c9d1c9"/><rect x="360" y="88" width="34" height="6" rx="3" fill="#c9d1c9"/></g>
+      <g class="fly c"><rect x="205" y="120" width="76" height="56" rx="8" fill="#F3F1EA"/><rect x="205" y="120" width="76" height="13" rx="8" fill="#22503b"/><rect x="215" y="142" width="44" height="6" rx="3" fill="#183A2B"/><rect x="215" y="154" width="56" height="5" rx="2.5" fill="#c9d1c9"/></g>
+      <circle cx="210" cy="200" r="4" fill="#FFB347"/><circle cx="262" cy="214" r="3" fill="#F2602C"/><circle cx="236" cy="186" r="2.5" fill="#FFB347"/><circle cx="290" cy="190" r="2" fill="#FFB347"/><circle cx="180" cy="220" r="2.5" fill="#F2602C"/>
+      <path d="M240 228c-26 22-34 48-20 70 6 10 20 15 20 15s14-5 20-15c14-22 6-48-20-70z" fill="#F2602C" class="glow"/>
+      <path d="M240 258c-12 12-16 26-8 38 3 5 8 7 8 7s5-2 8-7c8-12 4-26-8-38z" fill="#FFB347"/>
+      <g stroke-linecap="round" stroke-width="16"><line x1="150" y1="352" x2="320" y2="300" stroke="#8a5a3b"/><line x1="160" y1="300" x2="330" y2="352" stroke="#6e4630"/><line x1="200" y1="360" x2="290" y2="290" stroke="#9b6a48"/></g>
+    </svg>
+  </div>
+</div></header>
+
+<section id="what"><div class="wrap">
+  <p class="kicker">What you get</p>
+  <h2>A proper home online, without the hassle.</h2>
+  <div class="grid3">
+    <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2602C" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg></div><h3>Built for phones</h3><p>Most of your customers find you on their phone, so every page is made to look good and load fast there first.</p></div>
+    <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2602C" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg></div><h3>Orders and bookings</h3><p>Menus with order-ahead, booking calendars and quote requests, so customers can act straight from your site.</p></div>
+    <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2602C" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg></div><h3>Updates handled</h3><p>New menu or hours? Send a message and it's changed. You never have to log in to anything.</p></div>
+  </div>
+</div></section>
+
+<section id="how" style="padding-top:0"><div class="wrap">
+  <p class="kicker">How it works</p>
+  <h2>Four steps, all done by message.</h2>
+  <ol class="steps">
+    <li><b>Say hi</b><span>Fill in the form below about your business and what you'd like people to find.</span></li>
+    <li><b>Free mock-up</b><span>You get a homepage design to look at on your phone. No cost, no obligation.</span></li>
+    <li><b>Launch</b><span>Happy with it? The full site goes live, ready to share and show up on Google.</span></li>
+    <li><b>Ongoing care</b><span>Changes and checks are looked after, so the site stays current.</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <p class="kicker" style="color:var(--spark)">Work</p>
+  <h2>Concept sites</h2>
+  <p class="sub">Three working example sites for made-up businesses. Try ordering a coffee, booking a service or picking a haircut time.</p>
+  <div class="work">
+    <a class="thumb" href="#cafe-concept"><div class="shot"><div class="bar"><i></i><i></i><i></i></div><svg viewBox="0 0 600 440"><use href="#art-cafe"/></svg></div><h3>Little Wren Café</h3><span>Menu with order-ahead and pickup times</span></a>
+    <a class="thumb" href="#garage-concept"><div class="shot"><div class="bar"><i></i><i></i><i></i></div><svg viewBox="0 0 600 440"><use href="#art-garage"/></svg></div><h3>Gumleaf Garage</h3><span>Services and a booking request form</span></a>
+    <a class="thumb" href="#barber-concept"><div class="shot"><div class="bar"><i></i><i></i><i></i></div><svg viewBox="0 0 600 440"><use href="#art-barber"/></svg></div><h3>Sharp Corner Barbers</h3><span>Pick a cut, a barber and a time</span></a>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+  <div class="intro">
+    <p class="kicker">Contact</p>
+    <h2>Want to see what your site could look like?</h2>
+    <p>Tell me a bit about your business and I'll put together a free mock-up homepage for you to look at. No obligation.</p>
+    <p>Replies usually come within a day.</p>
+  </div>
+  <form class="enq" name="enquiry" id="enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <input type="hidden" name="form-name" value="enquiry">
+    <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="two">
+      <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name"></label>
+      <label for="f-biz">Business name<input id="f-biz" name="business"></label>
+    </div>
+    <div class="two">
+      <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email"></label>
+      <label for="f-phone">Phone (optional)<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+    </div>
+    <label for="f-social">Facebook, Instagram or Google link (optional)<input id="f-social" name="social" placeholder="https://"></label>
+    <label for="f-need">What do you need?
+      <select id="f-need" name="need"><option>A new website</option><option>A refresh of my current site</option><option>Online ordering or bookings</option><option>Not sure yet</option></select>
+    </label>
+    <label for="f-msg">Anything else?<textarea id="f-msg" name="message" placeholder="Opening hours, what you'd like customers to see, any sites you like"></textarea></label>
+    <p class="err" id="enq-err" role="alert"></p>
+    <button class="btn" type="submit">Send enquiry</button>
+    <p class="ok" id="enq-ok" role="status"></p>
+    <p class="note">Once the site is live, enquiries from this form go straight to the Kindling Studio inbox.</p>
+  </form>
+</div></section>
+
+<footer class="studio"><div class="wrap"><span>© 2026 Kindling Studio</span><span>Websites for small businesses</span></div></footer>
+</div>
+
+<!-- ============ CAFE ============ -->
+<div class="view c-site cafe" id="cafe-concept" hidden>
+  <div class="ribbon"><div class="wrap"><span>Concept site for a made-up business, by Kindling Studio</span><a href="#work">Back to Kindling Studio</a></div></div>
+  <div class="c-nav"><div class="wrap"><span class="brand">Little Wren Café</span><nav><button class="lnk" data-go="cafe-menu">Menu</button><button class="lnk" data-go="cafe-visit">Hours</button><button class="c-btn" data-go="cafe-menu">Order ahead</button></nav></div></div>
+  <header class="c-hero"><div class="wrap">
+    <div>
+      <h1>Good coffee, slow mornings.</h1>
+      <p>A small neighbourhood café serving breakfast and lunch seven days, with house-baked treats and a very good flat white. Order on your phone and skip the line.</p>
+      <button class="c-btn" data-go="cafe-menu">Order ahead</button><button class="c-btn out" data-go="cafe-visit">Opening hours</button>
+    </div>
+    <svg viewBox="0 0 600 440" role="img" aria-label="The café counter with a coffee machine and pastries"><use href="#art-cafe"/></svg>
+  </div></header>
+  <section class="c-sec alt" id="cafe-menu"><div class="wrap">
+    <h2>Menu</h2>
+    <div class="chips" id="cafe-tabs"></div>
+    <div class="items" id="cafe-items"></div>
+    <p class="demo">Sample menu and prices for a made-up café.</p>
+  </div></section>
+  <section class="c-sec" id="cafe-visit"><div class="wrap split">
+    <div><h2>Hours</h2><div class="hours"><span>Mon to Fri</span><b>6:30 am to 2:30 pm</b><span>Sat and Sun</span><b>7:30 am to 1 pm</b></div></div>
+    <div><h2>Find us</h2><p>On the corner by the station, with plenty of parking out front and a sunny courtyard out back.</p></div>
+  </div></section>
+  <footer class="c-foot alt"><div class="wrap"><span>© Little Wren Café (concept)</span><span>Site by Kindling Studio</span></div></footer>
+  <button class="cartbar" id="cartbar" hidden><span id="cb-count"></span><b id="cb-total"></b></button>
+  <div class="sheet" id="cart-sheet" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="cart-h">
+      <header><h3 id="cart-h">Your order</h3><button class="x" id="cart-close" aria-label="Close">×</button></header>
+      <div id="cart-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GARAGE ============ -->
+<div class="view c-site gar" id="garage-concept" hidden>
+  <div class="ribbon"><div class="wrap"><span>Concept site for a made-up business, by Kindling Studio</span><a href="#work">Back to Kindling Studio</a></div></div>
+  <div class="c-nav"><div class="wrap"><span class="brand">Gumleaf Garage</span><nav><button class="lnk" data-go="gar-svc">Services</button><button class="lnk" data-go="gar-hours">Hours</button><button class="c-btn" data-go="gar-book">Book a service</button></nav></div></div>
+  <header class="c-hero"><div class="wrap">
+    <div>
+      <h1>Honest servicing. Straight answers.</h1>
+      <p>A family-run workshop for logbook servicing, brakes, tyres and rego inspections. Most makes and models, petrol and diesel, with a quote before any work starts.</p>
+      <button class="c-btn" data-go="gar-book">Book a service</button><button class="c-btn out" data-go="gar-svc">See prices</button>
+    </div>
+    <svg viewBox="0 0 600 440" role="img" aria-label="A car up on a hoist in the workshop"><use href="#art-garage"/></svg>
+  </div></header>
+  <section class="c-sec alt" id="gar-svc"><div class="wrap">
+    <h2>Services</h2>
+    <div class="svc" id="gar-cards"></div>
+    <p class="demo">Sample services and prices for a made-up workshop.</p>
+  </div></section>
+  <section class="c-sec" id="gar-book"><div class="wrap split">
+    <div>
+      <h2>Book a service</h2>
+      <p>Tell us about your car and the day that suits. We'll text you to confirm a drop-off time and give you a quote before starting.</p>
+      <div id="gar-hours"><h3 style="margin:26px 0 10px">Opening hours</h3><div class="hours"><span>Mon to Fri</span><b>7:30 am to 5 pm</b><span>Sat</span><b>8 am to 12 pm</b><span>Sun</span><b>Closed</b></div></div>
+    </div>
+    <div id="gar-wrap">
+      <form class="gform" id="gar-form" novalidate>
+        <div class="two"><label for="g-car">Make and model<input id="g-car" placeholder="Toyota Hilux"></label><label for="g-rego">Rego (optional)<input id="g-rego" placeholder="ABC12D"></label></div>
+        <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:500;margin-bottom:8px">What does it need?</legend><div class="checks" id="g-checks"></div></fieldset>
+        <div><p style="margin:0 0 8px;font-weight:500">Which day?</p><div class="chips" id="g-days"></div></div>
+        <label for="g-drop">Drop-off time<select id="g-drop"><option>7:30 am</option><option>8:00 am</option><option>8:30 am</option><option>9:00 am</option><option>Whenever suits</option></select></label>
+        <div class="two"><label for="g-name">Your name<input id="g-name" autocomplete="name"></label><label for="g-phone">Mobile<input id="g-phone" type="tel" autocomplete="tel"></label></div>
+        <label for="g-notes">Anything we should know?<textarea id="g-notes" placeholder="Noises, warning lights, when it's due"></textarea></label>
+        <p class="err" id="g-err" role="alert"></p>
+        <button class="c-btn" type="submit">Send booking request</button>
+      </form>
+    </div>
+  </div></section>
+  <footer class="c-foot alt"><div class="wrap"><span>© Gumleaf Garage (concept)</span><span>Site by Kindling Studio</span></div></footer>
+</div>
+
+<!-- ============ BARBER ============ -->
+<div class="view c-site barb" id="barber-concept" hidden>
+  <div class="ribbon"><div class="wrap"><span>Concept site for a made-up business, by Kindling Studio</span><a href="#work">Back to Kindling Studio</a></div></div>
+  <div class="c-nav"><div class="wrap"><span class="brand">Sharp Corner</span><nav><button class="lnk" data-go="barb-prices">Prices</button><button class="lnk" data-go="barb-hours">Hours</button><button class="c-btn" data-go="barb-book">Book now</button></nav></div></div>
+  <header class="c-hero"><div class="wrap">
+    <div>
+      <h1>Sharp Corner Barbers</h1>
+      <p>Fades, classic cuts and hot towel shaves. Pick your barber and a time in under a minute, or just walk in.</p>
+      <button class="c-btn" data-go="barb-book">Book a chair</button><button class="c-btn out" data-go="barb-prices">Prices</button>
+    </div>
+    <svg viewBox="0 0 600 440" role="img" aria-label="A red barber chair in front of a mirror with a barber pole"><use href="#art-barber"/></svg>
+  </div></header>
+  <section class="c-sec alt" id="barb-prices"><div class="wrap">
+    <h2>Prices</h2>
+    <div class="plist" id="barb-plist"></div>
+    <p class="demo">Sample prices for a made-up barber shop.</p>
+  </div></section>
+  <section class="c-sec" id="barb-book"><div class="wrap">
+    <h2>Book a chair</h2>
+    <div class="booker" id="barb-booker">
+      <div>
+        <div class="step"><h3>1. Choose a service</h3><div class="svcpick" id="b-svcs"></div></div>
+        <div class="step"><h3>2. Choose a barber</h3><div class="chips" id="b-barbers"></div></div>
+        <div class="step"><h3>3. Choose a day</h3><div class="chips" id="b-days"></div></div>
+        <div class="step"><h3>4. Choose a time</h3><div class="times" id="b-times"></div></div>
+      </div>
+      <aside class="summary" id="b-summary"></aside>
+    </div>
+  </div></section>
+  <section class="c-sec alt" id="barb-hours"><div class="wrap split">
+    <div><h2>Hours</h2><div class="hours"><span>Tue to Fri</span><b>9 am to 6 pm</b><span>Sat</span><b>8 am to 3 pm</b><span>Sun and Mon</span><b>Closed</b></div></div>
+    <div><h2>Walk-ins welcome</h2><p>No booking? Pop in and grab the next free chair.</p></div>
+  </div></section>
+  <footer class="c-foot"><div class="wrap"><span>© Sharp Corner Barbers (concept)</span><span>Site by Kindling Studio</span></div></footer>
+</div>
+
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money = n => '$' + n.toFixed(2);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const fmtDay = d => `${DAYS[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`;
+  const t12 = m => { const h = Math.floor(m / 60), mm = m % 60; return `${(h + 11) % 12 + 1}:${String(mm).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  const nextDays = (n, closed) => { const out = []; const d = new Date(); d.setHours(0,0,0,0); while (out.length < n) { d.setDate(d.getDate() + 1); if (!closed.includes(d.getDay())) out.push(new Date(d)); } return out; };
+  const ref = p => p + '-' + String(Math.floor(1000 + Math.random() * 9000));
+  const go = id => document.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+
+  /* routing */
+  const views = ['cafe-concept', 'garage-concept', 'barber-concept'];
+  const route = () => {
+    const h = location.hash.slice(1);
+    const concept = views.includes(h) ? h : null;
+    $$('.view').forEach(v => { v.hidden = concept ? v.id !== concept : v.id !== 'home'; });
+    if (!concept) closeCart();
+    if (concept) window.scrollTo(0, 0);
+    else if (h && document.getElementById(h)) document.getElementById(h).scrollIntoView();
+  };
+  document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); } });
+
+  /* studio enquiry */
+  const enq = $('#enquiry');
+  const live = /netlify\.app$|kindlingstudio\./.test(location.hostname);
+  enq.addEventListener('submit', e => {
+    const err = $('#enq-err'), ok = $('#enq-ok');
+    const name = $('#f-name').value.trim(), biz = $('#f-biz').value.trim(), email = $('#f-email').value.trim();
+    err.textContent = '';
+    if (!name || !biz) { e.preventDefault(); err.textContent = 'Please add your name and business name.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { e.preventDefault(); err.textContent = 'Please check your email address.'; return; }
+    if (live) return;
+    e.preventDefault();
+    ok.style.display = 'block';
+    ok.textContent = `Thanks ${name}! This is a preview, so nothing was sent. On the live site this goes straight to the Kindling Studio inbox.`;
+    enq.reset();
+  });
+
+  /* ---------- café ---------- */
+  const MENU = [
+    { id: 'avo', cat: 'Breakfast', name: 'Smashed avo', desc: 'Sourdough, feta, lemon, chilli', price: 18, ic: 'toast' },
+    { id: 'big', cat: 'Breakfast', name: 'Big breakfast', desc: 'Eggs, bacon, mushrooms, hash brown', price: 24, ic: 'plate' },
+    { id: 'bowl', cat: 'Breakfast', name: 'Granola bowl', desc: 'Yoghurt, berries, honey', price: 15, ic: 'bowl' },
+    { id: 'toastie', cat: 'Lunch', name: 'Chicken pesto toastie', desc: 'With house salad', price: 16, ic: 'sandwich' },
+    { id: 'burger', cat: 'Lunch', name: 'Wren burger', desc: 'Beef, cheddar, pickles, chips', price: 22, ic: 'plate' },
+    { id: 'croissant', cat: 'Bakery', name: 'Butter croissant', desc: 'Baked every morning', price: 6, ic: 'croissant' },
+    { id: 'banana', cat: 'Bakery', name: 'Banana bread', desc: 'Toasted, with butter', price: 8, ic: 'loaf' },
+    { id: 'fw', cat: 'Coffee', name: 'Flat white', desc: 'Regular, any milk', price: 5, ic: 'cup' },
+    { id: 'latte', cat: 'Coffee', name: 'Iced latte', desc: 'Over ice, oat on request', price: 6.5, ic: 'cup' },
+    { id: 'chai', cat: 'Coffee', name: 'Sticky chai', desc: 'Spiced and sweet', price: 6, ic: 'cup' }
+  ];
+  const CATS = ['All', 'Breakfast', 'Lunch', 'Bakery', 'Coffee'];
+  let cat = 'All', cart = {}, cafeDone = null;
+  const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
+  const total = () => Object.entries(cart).reduce((a, [id, q]) => a + MENU.find(m => m.id === id).price * q, 0);
+  const cafeSlots = () => {
+    const now = new Date(), out = [];
+    for (let off = 0; off < 2 && out.length < 12; off++) {
+      const d = new Date(now); d.setDate(d.getDate() + off);
+      const wk = d.getDay(), [o, c] = (wk === 0 || wk === 6) ? [450, 780] : [390, 870];
+      let start = o;
+      if (off === 0) start = Math.max(o, Math.ceil((now.getHours() * 60 + now.getMinutes() + 15) / 15) * 15);
+      for (let m = start; m <= c - 15 && out.length < 12; m += 15) out.push((off ? 'Tomorrow ' : 'Today ') + t12(m));
+    }
+    return out;
+  };
+  const renderCafe = () => {
+    $('#cafe-tabs').innerHTML = CATS.map(c => `<button class="chip" data-cat="${c}" aria-pressed="${c === cat}">${c}</button>`).join('');
+    $('#cafe-items').innerHTML = MENU.filter(m => cat === 'All' || m.cat === cat).map(m => {
+      const q = cart[m.id] || 0;
+      const ctl = q ? `<span class="qty"><button data-dec="${m.id}" aria-label="One less ${esc(m.name)}">−</button><b>${q}</b><button data-inc="${m.id}" aria-label="One more ${esc(m.name)}">+</button></span>` : `<button class="add" data-inc="${m.id}">Add</button>`;
+      return `<div class="item"><svg aria-hidden="true"><use href="#ic-${m.ic}"/></svg><div><b>${esc(m.name)}</b><small>${esc(m.desc)}</small><div class="row"><span>${money(m.price)}</span>${ctl}</div></div></div>`;
+    }).join('');
+    const n = count();
+    $('#cartbar').hidden = n === 0 && !cafeDone;
+    $('#cb-count').textContent = cafeDone ? 'Order placed' : `View order · ${n} item${n === 1 ? '' : 's'}`;
+    $('#cb-total').textContent = cafeDone ? cafeDone.time : money(total());
+    renderCartBody();
+  };
+  const renderCartBody = () => {
+    const body = $('#cart-body');
+    if (cafeDone) {
+      body.innerHTML = `<div class="done" style="background:#fffaf4"><h3>Order ${esc(cafeDone.ref)} is in</h3><p style="margin:0">Thanks ${esc(cafeDone.name)}. It'll be ready for pickup ${esc(cafeDone.time.toLowerCase())}. Pay at the counter when you collect.</p><p class="demo">Demo only: no real order was made.</p><button class="c-btn" id="cafe-new">Start a new order</button></div>`;
+      return;
+    }
+    const lines = Object.entries(cart).filter(([, q]) => q > 0);
+    if (!lines.length) { body.innerHTML = '<p>Your order is empty. Add something from the menu.</p>'; return; }
+    const keep = { name: $('#c-name')?.value || '', time: $('#c-time')?.value || '' };
+    body.innerHTML = lines.map(([id, q]) => { const m = MENU.find(x => x.id === id); return `<div class="line"><span>${esc(m.name)}</span><span class="qty"><button data-dec="${id}" aria-label="One less">−</button><b>${q}</b><button data-inc="${id}" aria-label="One more">+</button></span><b>${money(m.price * q)}</b></div>`; }).join('') +
+      `<div class="tot"><span>Total</span><span>${money(total())}</span></div>
+      <form id="cafe-form" novalidate>
+        <label for="c-time">Pickup time<select id="c-time">${cafeSlots().map(s => `<option>${s}</option>`).join('')}</select></label>
+        <label for="c-name">Name for the order<input id="c-name" autocomplete="given-name"></label>
+        <p class="err" id="c-err" role="alert"></p>
+        <button class="c-btn" type="submit">Place order · ${money(total())}</button>
+        <p class="demo">Pay at the counter. Demo only, nothing is charged.</p>
+      </form>`;
+    if (keep.name) $('#c-name').value = keep.name;
+    if (keep.time && [...$('#c-time').options].some(o => o.value === keep.time)) $('#c-time').value = keep.time;
+  };
+  const openCart = () => { $('#cart-sheet').hidden = false; $('#cart-close').focus(); };
+  function closeCart() { const s = $('#cart-sheet'); if (s) s.hidden = true; }
+  $('#cafe-concept').addEventListener('click', e => {
+    const t = e.target;
+    if (t.dataset.cat) { cat = t.dataset.cat; renderCafe(); return; }
+    const inc = t.closest('[data-inc]'), dec = t.closest('[data-dec]');
+    if (inc) { if (cafeDone) cafeDone = null; cart[inc.dataset.inc] = (cart[inc.dataset.inc] || 0) + 1; renderCafe(); return; }
+    if (dec) { const id = dec.dataset.dec; cart[id] = Math.max(0, (cart[id] || 0) - 1); if (!cart[id]) delete cart[id]; renderCafe(); return; }
+    if (t.closest('#cartbar')) { openCart(); return; }
+    if (t.id === 'cart-close' || t.id === 'cart-sheet') { closeCart(); return; }
+    if (t.id === 'cafe-new') { cafeDone = null; cart = {}; renderCafe(); closeCart(); go('cafe-menu'); }
+  });
+  $('#cafe-concept').addEventListener('submit', e => {
+    if (e.target.id !== 'cafe-form') return;
+    e.preventDefault();
+    const name = $('#c-name').value.trim();
+    if (!name) { $('#c-err').textContent = 'Add a name so we know whose order it is.'; return; }
+    cafeDone = { ref: ref('W'), name, time: $('#c-time').value };
+    cart = {};
+    renderCafe();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+
+  /* ---------- garage ---------- */
+  const GSVC = [
+    { id: 'logbook', name: 'Logbook service', p: 'from $220', d: 'Done to the maker’s schedule, so your warranty stays intact.' },
+    { id: 'brakes', name: 'Brakes', p: 'from $180', d: 'Pads, rotors and a full brake check.' },
+    { id: 'rego', name: 'Rego inspection', p: '$45', d: 'Safety check while you wait, usually under an hour.' },
+    { id: 'tyres', name: 'Tyres', p: 'from $25 fitted', d: 'Fitting, balancing, rotations and puncture repairs.' },
+    { id: 'diag', name: 'Diagnostics', p: '$99', d: 'Warning light on? We’ll find out why.' },
+    { id: 'aircon', name: 'Air con re-gas', p: 'from $149', d: 'Get it cold again before the next heatwave.' }
+  ];
+  const gDays = nextDays(6, [0]);
+  let gday = null, garDone = null;
+  const renderGarage = () => {
+    $('#gar-cards').innerHTML = GSVC.map(s => `<article><b>${esc(s.name)}</b><span class="p">${esc(s.p)}</span><span>${esc(s.d)}</span><button data-book="${s.id}">Book this</button></article>`).join('');
+    if (!$('#g-checks').children.length) $('#g-checks').innerHTML = GSVC.map(s => `<label for="g-s-${s.id}"><input type="checkbox" id="g-s-${s.id}" value="${s.id}">${esc(s.name)}</label>`).join('');
+    $('#g-days').innerHTML = gDays.map((d, i) => `<button type="button" class="chip" data-gday="${i}" aria-pressed="${i === gday}">${fmtDay(d)}</button>`).join('');
+    const wrap = $('#gar-wrap'), form = $('#gar-form');
+    let done = $('#gar-done');
+    form.hidden = !!garDone;
+    if (garDone) {
+      if (!done) { done = document.createElement('div'); done.id = 'gar-done'; done.className = 'done'; wrap.appendChild(done); }
+      done.innerHTML = `<h3>Request sent</h3><p style="margin:0">Thanks ${esc(garDone.name)}. We've got your ${esc(garDone.car)} down for ${esc(garDone.day)}, drop-off ${esc(garDone.drop.toLowerCase())}, for: ${esc(garDone.svcs)}.</p><p style="margin:0">We'll text ${esc(garDone.phone)} to confirm. Reference ${esc(garDone.ref)}.</p><p class="demo">Demo only: no real booking was made.</p><button class="c-btn" id="gar-new">Make another booking</button>`;
+    } else if (done) done.remove();
+  };
+  $('#garage-concept').addEventListener('click', e => {
+    const t = e.target;
+    const b = t.closest('[data-book]');
+    if (b) { garDone = null; renderGarage(); $('#g-s-' + b.dataset.book).checked = true; go('gar-book'); return; }
+    const d = t.closest('[data-gday]');
+    if (d) { gday = +d.dataset.gday; renderGarage(); return; }
+    if (t.id === 'gar-new') { garDone = null; gday = null; $('#gar-form').reset(); renderGarage(); }
+  });
+  $('#gar-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const err = $('#g-err');
+    const car = $('#g-car').value.trim(), name = $('#g-name').value.trim(), phone = $('#g-phone').value.trim();
+    const svcs = GSVC.filter(s => $('#g-s-' + s.id).checked).map(s => s.name);
+    const miss = [!car && 'your car', !svcs.length && 'what it needs', gday === null && 'a day', !name && 'your name', phone.replace(/\D/g, '').length < 8 && 'a mobile number'].filter(Boolean);
+    if (miss.length) { err.textContent = 'Please add ' + miss.join(', ') + '.'; return; }
+    err.textContent = '';
+    garDone = { car, name, phone, svcs: svcs.join(', ').toLowerCase(), day: fmtDay(gDays[gday]), drop: $('#g-drop').value, ref: ref('GG') };
+    renderGarage();
+  });
+
+  /* ---------- barber ---------- */
+  const BSVC = [
+    { id: 'fade', name: 'Skin fade', price: 40, mins: 45 },
+    { id: 'classic', name: 'Classic cut', price: 35, mins: 30 },
+    { id: 'beard', name: 'Beard trim and shape', price: 20, mins: 20 },
+    { id: 'shave', name: 'Hot towel shave', price: 35, mins: 30 },
+    { id: 'kids', name: 'Kids’ cut (under 12)', price: 25, mins: 30 },
+    { id: 'combo', name: 'Cut and beard combo', price: 55, mins: 60 }
+  ];
+  const BARBERS = ['Any barber', 'Jordan', 'Mia', 'Theo'];
+  const bDays = nextDays(6, [0, 1]);
+  const b = { svc: null, barber: 'Any barber', day: null, time: null, done: null };
+  const taken = (day, barber, m) => { let h = 7; for (const c of fmtDay(bDays[day]) + barber + m) h = (h * 31 + c.charCodeAt(0)) % 9973; return barber === 'Any barber' ? h % 7 === 0 : h % 3 === 0; };
+  const slots = day => { const wk = bDays[day].getDay(), [o, c] = wk === 6 ? [480, 900] : [540, 1080], out = []; for (let m = o; m < c; m += 30) out.push(m); return out; };
+  const renderBarber = () => {
+    $('#barb-plist').innerHTML = BSVC.map(s => `<div><span>${esc(s.name)}<small>${s.mins} min</small></span><b>$${s.price}</b><button data-bsel="${s.id}">Book</button></div>`).join('');
+    $('#b-svcs').innerHTML = BSVC.map(s => `<button data-bsvc="${s.id}" aria-pressed="${b.svc === s.id}"><span>${esc(s.name)} · ${s.mins} min</span><b>$${s.price}</b></button>`).join('');
+    $('#b-barbers').innerHTML = BARBERS.map(n => `<button class="chip" data-bbar="${esc(n)}" aria-pressed="${b.barber === n}">${esc(n)}</button>`).join('');
+    $('#b-days').innerHTML = bDays.map((d, i) => `<button class="chip" data-bday="${i}" aria-pressed="${b.day === i}">${fmtDay(d)}</button>`).join('');
+    $('#b-times').innerHTML = b.day === null ? '<p style="margin:0;opacity:.7">Pick a day to see free times.</p>' :
+      slots(b.day).map(m => `<button class="chip" data-btime="${m}" aria-pressed="${b.time === m}" ${taken(b.day, b.barber, m) ? 'disabled' : ''}>${t12(m)}</button>`).join('');
+    const s = BSVC.find(x => x.id === b.svc);
+    const sum = $('#b-summary');
+    if (b.done) {
+      sum.innerHTML = `<h3>You're booked</h3><p style="margin:0">${esc(b.done.svc)} with ${esc(b.done.barber)}, ${esc(b.done.when)}. See you then, ${esc(b.done.name)}.</p><p style="margin:0">We'll text a reminder the day before. Reference ${esc(b.done.ref)}.</p><p class="demo">Demo only: no real booking was made.</p><button class="c-btn" id="b-new">Book another</button>`;
+      return;
+    }
+    const keep = { n: $('#b-name')?.value || '', p: $('#b-phone')?.value || '' };
+    sum.innerHTML = `<h3>Your booking</h3><dl><dt>Service</dt><dd>${s ? esc(s.name) + ' · $' + s.price : 'Not chosen'}</dd><dt>Barber</dt><dd>${esc(b.barber)}</dd><dt>When</dt><dd>${b.day !== null && b.time !== null ? fmtDay(bDays[b.day]) + ', ' + t12(b.time) : 'Not chosen'}</dd></dl>
+      <label for="b-name">Name<input id="b-name" autocomplete="given-name"></label>
+      <label for="b-phone">Mobile<input id="b-phone" type="tel" autocomplete="tel"></label>
+      <p class="err" id="b-err" role="alert" style="color:#ff8a80"></p>
+      <button class="c-btn" id="b-confirm">Confirm booking</button>`;
+    $('#b-name').value = keep.n; $('#b-phone').value = keep.p;
+  };
+  $('#barber-concept').addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    const d = t.dataset;
+    if (d.bsel) { b.done = null; b.svc = d.bsel; renderBarber(); go('barb-book'); return; }
+    if (d.bsvc) { b.done = null; b.svc = d.bsvc; renderBarber(); return; }
+    if (d.bbar) { b.barber = d.bbar; if (b.time !== null && taken(b.day, b.barber, b.time)) b.time = null; renderBarber(); return; }
+    if (d.bday) { b.day = +d.bday; b.time = null; renderBarber(); return; }
+    if (d.btime) { b.time = +d.btime; renderBarber(); return; }
+    if (t.id === 'b-new') { Object.assign(b, { svc: null, barber: 'Any barber', day: null, time: null, done: null }); renderBarber(); go('barb-book'); return; }
+    if (t.id === 'b-confirm') {
+      const name = $('#b-name').value.trim(), phone = $('#b-phone').value.trim();
+      const miss = [!b.svc && 'a service', (b.day === null || b.time === null) && 'a day and time', !name && 'your name', phone.replace(/\D/g, '').length < 8 && 'a mobile number'].filter(Boolean);
+      if (miss.length) { $('#b-err').textContent = 'Please choose ' + miss.join(', ') + '.'; return; }
+      const pick = b.barber === 'Any barber' ? BARBERS[1 + (b.time / 30) % 3] : b.barber;
+      b.done = { svc: BSVC.find(x => x.id === b.svc).name, barber: pick, when: `${fmtDay(bDays[b.day])} at ${t12(b.time)}`, name, ref: ref('SC') };
+      renderBarber();
+    }
+  });
+
+  /* keep state across page updates */
+  const hot = window.claude?.hot;
+  const fields = () => Object.fromEntries($$('input[id],textarea[id],select[id]').map(e => [e.id, e.type === 'checkbox' ? e.checked : e.value]));
+  hot?.snapshot?.(() => ({ cart, cat, gday, b: { svc: b.svc, barber: b.barber, day: b.day, time: b.time }, f: fields() }));
+  const start = d => {
+    d = d || {};
+    if (d.cart) cart = d.cart;
+    if (d.cat) cat = d.cat;
+    if (d.gday !== undefined) gday = d.gday;
+    if (d.b) Object.assign(b, d.b);
+    renderCafe(); renderGarage(); renderBarber();
+    if (d.f) for (const [k, v] of Object.entries(d.f)) { const e = document.getElementById(k); if (!e) continue; if (e.type === 'checkbox') e.checked = v; else e.value = v; }
+    addEventListener('hashchange', route);
+    route();
+  };
+  hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
