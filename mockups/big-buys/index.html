@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Buys mock-up</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--yel:#FFC629;--grn:#0F4D3A;--red:#E2412E;--bg:light-dark(#FFFBEF,#10201a);--ink:light-dark(#14231d,#F2F5EF);--card:light-dark(#fff,#18302a);--line:light-dark(#efe3bf,#29443a);--mut:light-dark(#4b5a52,#b3c2b9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;line-height:1.02;margin:0;font-weight:400}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.note{background:#183A2B;color:#F3F1EA;font-size:14px;text-align:center;padding:9px 16px}
+header.nav{background:var(--grn);color:#fff}
+header.nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:12px;flex-wrap:wrap}
+.logo{font-family:"Archivo Black";font-size:26px;letter-spacing:-.5px}.logo span{color:var(--yel)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+.lnk{background:none;border:0;color:#fff;padding:10px 12px;border-radius:10px;min-height:44px}.lnk:hover{background:#fff2}
+.cta{background:var(--yel);color:#14231d;border:0;border-radius:999px;min-height:48px;padding:0 22px;font-weight:700;display:inline-flex;align-items:center}
+.cta.alt{background:transparent;border:2px solid currentColor;color:inherit;margin-left:8px}
+.hero{background:var(--yel);color:#14231d;padding:40px 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:28px;align-items:end}
+.hero .txt{padding-bottom:48px}
+.hero h1{font-size:clamp(42px,7vw,76px);margin-bottom:16px}
+.hero p{font-size:19px;max-width:28em;margin:0 0 24px}
+.hero svg{width:100%;height:auto;display:block}
+.strip{background:var(--grn);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:22px 20px}
+.strip b{display:block;font-family:"Archivo Black";font-size:22px;color:var(--yel)}
+section{padding:64px 0}
+h2{font-size:clamp(30px,4.6vw,46px);margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:2px solid var(--grn);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--grn);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:8px}
+.prod svg{width:64px;height:64px}
+.prod b{font-size:18px}.prod small{color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}
+.price{font-family:"Archivo Black";font-size:24px}.save{background:var(--red);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px}
+.add{background:var(--grn);color:#fff;border:0;border-radius:999px;min-height:42px;padding:0 16px;font-weight:700}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:40px;height:40px;border-radius:50%;border:2px solid var(--grn);background:transparent;color:var(--ink);font-weight:700}
+.demo{font-size:13px;color:var(--mut);margin-top:14px}
+.how{background:var(--grn);color:#fff}
+.how h2{color:var(--yel)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{background:#fff1;border-radius:18px;padding:22px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--yel);color:#14231d;font-family:"Archivo Black";margin-bottom:12px}
+.steps b{display:block;font-size:19px;margin-bottom:4px}
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;font-size:18px}
+.map{background:var(--card);border:1px solid var(--line);border-radius:18px;min-height:220px;display:grid;place-items:center;text-align:center;padding:20px}
+.map svg{width:100%;max-width:340px;height:auto}
+footer{background:var(--grn);color:#fff;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:0 22px;min-height:56px;box-shadow:0 10px 30px #0005;z-index:20;font-weight:700}
+.bar[hidden],.sheet[hidden]{display:none}
+.sheet{position:fixed;inset:0;background:#0008;display:grid;place-items:end center;z-index:30}
+.panel{background:var(--bg);color:var(--ink);width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px}
+.panel header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.x{border:0;background:#8882;width:44px;height:44px;border-radius:50%;font-size:20px;color:inherit}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:19px;margin:14px 0}
+label{display:grid;gap:6px;font-weight:600;font-size:15px;margin-bottom:12px}
+input,select{font:16px Archivo;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:46px;width:100%}
+.err{color:var(--red);font-size:14px;min-height:1em;margin:0 0 8px}
+.done{background:var(--card);border-radius:18px;padding:22px;display:grid;gap:10px}
+@media(max-width:860px){.hero .wrap,.visit{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.steps,.strip .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cta.alt{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<div class="note">Mock-up for Big Buys by Kindling Studio. Products, prices and the street address are samples to be swapped for yours.</div>
+<header class="nav"><div class="wrap">
+  <div class="logo">BIG <span>BUYS</span></div>
+  <nav><button class="lnk" data-go="shop">Bulk deals</button><button class="lnk" data-go="how">How it works</button><button class="lnk" data-go="visit">Hours</button><button class="cta" data-go="shop">Shop deals</button></nav>
+</div></header>
+
+<section class="hero" style="padding-bottom:0"><div class="wrap">
+  <div class="txt">
+    <h1>Buy big. Pay less.</h1>
+    <p>Albury's bulk food shop. Pantry staples, snacks and drinks by the sack, box and slab, at prices that make the family budget stretch further.</p>
+    <button class="cta" data-go="shop">See this week's deals</button><button class="cta alt" data-go="visit">Opening hours</button>
+  </div>
+  <svg viewBox="0 0 600 420" role="img" aria-label="A shop shelf stacked with sacks of rice, boxes and drink slabs">
+    <rect x="30" y="20" width="540" height="400" rx="10" fill="#E8B114"/>
+    <g fill="#0F4D3A"><rect x="30" y="150" width="540" height="12"/><rect x="30" y="290" width="540" height="12"/><rect x="30" y="408" width="540" height="12"/></g>
+    <g><path d="M60 150V90q0-20 20-24l10-14h40l10 14q20 4 20 24v60z" fill="#F6EBD3" stroke="#d9c79f" stroke-width="3"/><text x="110" y="122" text-anchor="middle" font-family="Archivo Black" font-size="16" fill="#0F4D3A">RICE</text><text x="110" y="140" text-anchor="middle" font-family="Archivo" font-size="12" fill="#0F4D3A">10 KG</text></g>
+    <g><path d="M180 150V96q0-18 18-22l8-12h36l8 12q18 4 18 22v54z" fill="#fff" stroke="#ddd" stroke-width="3"/><text x="224" y="126" text-anchor="middle" font-family="Archivo Black" font-size="14" fill="#E2412E">FLOUR</text><text x="224" y="142" text-anchor="middle" font-family="Archivo" font-size="12" fill="#14231d">5 KG</text></g>
+    <g><rect x="290" y="70" width="120" height="80" rx="6" fill="#E2412E"/><rect x="290" y="70" width="120" height="18" rx="6" fill="#b52f20"/><text x="350" y="124" text-anchor="middle" font-family="Archivo Black" font-size="15" fill="#fff">PASTA x12</text></g>
+    <g><path d="M430 150V96q0-18 18-22l8-12h36l8 12q18 4 18 22v54z" fill="#F6EBD3" stroke="#d9c79f" stroke-width="3"/><text x="474" y="126" text-anchor="middle" font-family="Archivo Black" font-size="13" fill="#0F4D3A">OATS</text><text x="474" y="142" text-anchor="middle" font-family="Archivo" font-size="12" fill="#0F4D3A">5 KG</text></g>
+    <g fill="#C94F2C"><rect x="60" y="226" width="44" height="64" rx="6"/><rect x="108" y="226" width="44" height="64" rx="6"/><rect x="156" y="226" width="44" height="64" rx="6"/><rect x="84" y="166" width="44" height="60" rx="6"/><rect x="132" y="166" width="44" height="60" rx="6"/></g>
+    <g fill="#F6EBD3"><rect x="60" y="244" width="44" height="22"/><rect x="108" y="244" width="44" height="22"/><rect x="156" y="244" width="44" height="22"/><rect x="84" y="182" width="44" height="22"/><rect x="132" y="182" width="44" height="22"/></g>
+    <g><rect x="230" y="196" width="170" height="94" rx="8" fill="#0F4D3A"/><g fill="#8fd18f"><circle cx="258" cy="222" r="14"/><circle cx="292" cy="222" r="14"/><circle cx="326" cy="222" r="14"/><circle cx="360" cy="222" r="14"/></g><text x="315" y="274" text-anchor="middle" font-family="Archivo Black" font-size="15" fill="#FFC629">DRINKS 24 PK</text></g>
+    <g><rect x="420" y="186" width="130" height="104" rx="8" fill="#fff"/><text x="485" y="232" text-anchor="middle" font-family="Archivo Black" font-size="16" fill="#0F4D3A">CEREAL</text><text x="485" y="256" text-anchor="middle" font-family="Archivo" font-size="13" fill="#14231d">Family box</text><rect x="440" y="266" width="90" height="10" rx="5" fill="#FFC629"/></g>
+    <g><rect x="60" y="320" width="140" height="88" rx="8" fill="#F6EBD3"/><text x="130" y="370" text-anchor="middle" font-family="Archivo Black" font-size="14" fill="#0F4D3A">TINNED</text><text x="130" y="388" text-anchor="middle" font-family="Archivo" font-size="12" fill="#14231d">Tomatoes x24</text></g>
+    <g><rect x="216" y="330" width="120" height="78" rx="8" fill="#E2412E"/><text x="276" y="376" text-anchor="middle" font-family="Archivo Black" font-size="14" fill="#fff">SNACKS</text></g>
+    <g transform="translate(400 316)"><rect width="150" height="70" rx="12" fill="#E2412E"/><text x="75" y="32" text-anchor="middle" font-family="Archivo Black" font-size="18" fill="#fff">SAVE</text><text x="75" y="56" text-anchor="middle" font-family="Archivo Black" font-size="20" fill="#FFC629">UP TO 40%</text></g>
+  </svg>
+</div></section>
+<div class="strip"><div class="wrap">
+  <div><b>Bulk sizes</b>Sacks, boxes and slabs for big families and shared houses.</div>
+  <div><b>Lower prices</b>Buy more at once and pay less per kilo.</div>
+  <div><b>Order ahead</b>Build your trolley online and pick it up ready to go.</div>
+</div></div>
+
+<section id="shop"><div class="wrap">
+  <h2>This week's bulk deals</h2>
+  <div class="chips" id="tabs"></div>
+  <div class="grid" id="prods"></div>
+  <p class="demo">Sample products and prices for the mock-up.</p>
+</div></section>
+
+<section class="how" id="how"><div class="wrap">
+  <h2>How order-ahead works</h2>
+  <ol class="steps">
+    <li><b>Fill your trolley</b>Add the bulk deals you want from the list above.</li>
+    <li><b>Pick a time</b>Choose a pickup time during opening hours.</li>
+    <li><b>Grab and go</b>It's packed and waiting. Pay when you collect.</li>
+  </ol>
+</div></section>
+
+<section id="visit"><div class="wrap visit">
+  <div><h2>Opening hours</h2><div class="hours"><span>Monday to Friday</span><b>9 am to 5 pm</b><span>Saturday and Sunday</span><b>Closed</b></div></div>
+  <div><h2>Find us</h2><div class="map"><div>
+    <svg viewBox="0 0 340 160" aria-hidden="true"><rect width="340" height="160" rx="14" fill="#e9eedf"/><path d="M0 70h340M0 120h340M90 0v160M230 0v160" stroke="#fff" stroke-width="14"/><circle cx="160" cy="95" r="16" fill="#E2412E"/><circle cx="160" cy="95" r="6" fill="#fff"/></svg>
+    <p style="margin:10px 0 0">Albury NSW. Street address and live map go here.</p></div></div></div>
+</div></section>
+
+<footer><div class="wrap"><span>© Big Buys, Albury</span><span>Mock-up by Kindling Studio</span></div></footer>
+
+<button class="bar" id="bar" hidden><span id="b-count"></span><span id="b-total"></span></button>
+<div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="t-h"><header><h3 id="t-h">Your trolley</h3><button class="x" id="close" aria-label="Close">×</button></header><div id="body"></div></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sack" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#FFF0C2"/><path d="M18 52V30q0-8 8-10l3-6h6l3 6q8 2 8 10v22z" fill="#F6EBD3" stroke="#c9b48a" stroke-width="2"/><path d="M26 14h12" stroke="#0F4D3A" stroke-width="3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#FFF0C2"/><rect x="16" y="22" width="32" height="26" rx="3" fill="#E2412E"/><rect x="16" y="22" width="32" height="7" fill="#b52f20"/></symbol>
+  <symbol id="i-can" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#FFF0C2"/><rect x="22" y="18" width="20" height="30" rx="4" fill="#C94F2C"/><rect x="22" y="26" width="20" height="12" fill="#F6EBD3"/></symbol>
+  <symbol id="i-drink" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#FFF0C2"/><rect x="16" y="26" width="32" height="22" rx="4" fill="#0F4D3A"/><g fill="#8fd18f"><circle cx="24" cy="34" r="5"/><circle cx="32" cy="34" r="5"/><circle cx="40" cy="34" r="5"/></g></symbol>
+  <symbol id="i-bag" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#FFF0C2"/><path d="M20 24h24l-2 24H22z" fill="#FFC629"/><path d="M26 24v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#0F4D3A" stroke-width="3"/></symbol>
+</svg>
+
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money = n => '$' + n.toFixed(2);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = id => document.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
+
+  const P = [
+    { id: 'rice', cat: 'Pantry', name: 'Long grain rice', size: '10 kg sack', price: 19.5, was: 26, ic: 'sack' },
+    { id: 'flour', cat: 'Pantry', name: 'Plain flour', size: '5 kg bag', price: 6.9, was: 9, ic: 'sack' },
+    { id: 'oats', cat: 'Pantry', name: 'Rolled oats', size: '5 kg bag', price: 11, was: 15, ic: 'sack' },
+    { id: 'pasta', cat: 'Pantry', name: 'Spaghetti', size: 'Box of 12 x 500 g', price: 13.2, was: 18, ic: 'box' },
+    { id: 'toms', cat: 'Tins', name: 'Diced tomatoes', size: 'Tray of 24 x 400 g', price: 21.6, was: 28.8, ic: 'can' },
+    { id: 'beans', cat: 'Tins', name: 'Baked beans', size: 'Tray of 24 x 420 g', price: 24, was: 31, ic: 'can' },
+    { id: 'tuna', cat: 'Tins', name: 'Tuna in springwater', size: 'Tray of 12 x 95 g', price: 12, was: 16.8, ic: 'can' },
+    { id: 'chips', cat: 'Snacks', name: 'Potato chips', size: 'Carton of 20 x 45 g', price: 16, was: 22, ic: 'bag' },
+    { id: 'muesli', cat: 'Snacks', name: 'Muesli bars', size: 'Box of 48', price: 14.4, was: 19, ic: 'box' },
+    { id: 'water', cat: 'Drinks', name: 'Spring water', size: '24 x 600 ml', price: 9.6, was: 14, ic: 'drink' },
+    { id: 'juice', cat: 'Drinks', name: 'Apple juice', size: '6 x 2 L', price: 15, was: 21, ic: 'drink' }
+  ];
+  const CATS = ['All', 'Pantry', 'Tins', 'Snacks', 'Drinks'];
+  let cat = 'All', cart = {}, done = null;
+  const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
+  const total = () => Object.entries(cart).reduce((a, [id, q]) => a + P.find(p => p.id === id).price * q, 0);
+  const slots = () => {
+    const out = [], now = new Date();
+    for (let off = 0; out.length < 10 && off < 7; off++) {
+      const d = new Date(now); d.setDate(d.getDate() + off);
+      const wk = d.getDay(); if (wk === 0 || wk === 6) continue;
+      let start = 9 * 60;
+      if (off === 0) start = Math.max(start, Math.ceil((now.getHours() * 60 + now.getMinutes() + 30) / 30) * 30);
+      const label = off === 0 ? 'Today' : off === 1 ? 'Tomorrow' : ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][wk];
+      for (let m = start; m <= 16 * 60 + 30 && out.length < 10; m += 30) { const h = Math.floor(m / 60), mm = m % 60; out.push(`${label} ${(h + 11) % 12 + 1}:${String(mm).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`); }
+    }
+    return out;
+  };
+  const render = () => {
+    $('#tabs').innerHTML = CATS.map(c => `<button class="chip" data-cat="${c}" aria-pressed="${c === cat}">${c}</button>`).join('');
+    $('#prods').innerHTML = P.filter(p => cat === 'All' || p.cat === cat).map(p => {
+      const q = cart[p.id] || 0, pct = Math.round((1 - p.price / p.was) * 100);
+      const ctl = q ? `<span class="qty"><button data-dec="${p.id}" aria-label="One less">−</button><b>${q}</b><button data-inc="${p.id}" aria-label="One more">+</button></span>` : `<button class="add" data-inc="${p.id}">Add</button>`;
+      return `<div class="prod"><svg aria-hidden="true"><use href="#i-${p.ic}"/></svg><b>${esc(p.name)}</b><small>${esc(p.size)}</small><div class="row"><span><span class="price">${money(p.price)}</span> <span class="save">Save ${pct}%</span></span>${ctl}</div></div>`;
+    }).join('');
+    const n = count();
+    $('#bar').hidden = !n && !done;
+    $('#b-count').textContent = done ? 'Order placed' : `View trolley · ${n} item${n === 1 ? '' : 's'}`;
+    $('#b-total').textContent = done ? done.time : money(total());
+    body();
+  };
+  const body = () => {
+    const el = $('#body');
+    if (done) { el.innerHTML = `<div class="done"><h3>Order ${esc(done.ref)} is in</h3><p style="margin:0">Thanks ${esc(done.name)}. It'll be packed and ready ${esc(done.time.toLowerCase())}. Pay when you collect.</p><p class="demo">Mock-up only: no real order was made.</p><button class="cta" id="new">Start a new order</button></div>`; return; }
+    const lines = Object.entries(cart);
+    if (!lines.length) { el.innerHTML = '<p>Your trolley is empty.</p>'; return; }
+    const keep = { n: $('#o-name')?.value || '', t: $('#o-time')?.value || '' };
+    el.innerHTML = lines.map(([id, q]) => { const p = P.find(x => x.id === id); return `<div class="line"><span>${esc(p.name)}<br><small>${esc(p.size)}</small></span><span class="qty"><button data-dec="${id}" aria-label="One less">−</button><b>${q}</b><button data-inc="${id}" aria-label="One more">+</button></span><b>${money(p.price * q)}</b></div>`; }).join('') +
+      `<div class="tot"><span>Total</span><span>${money(total())}</span></div>
+      <form id="order" novalidate><label for="o-time">Pickup time<select id="o-time">${slots().map(s => `<option>${s}</option>`).join('')}</select></label>
+      <label for="o-name">Name for the order<input id="o-name" autocomplete="given-name"></label>
+      <p class="err" id="o-err" role="alert"></p><button class="cta" type="submit">Place order · ${money(total())}</button><p class="demo">Pay when you collect. Mock-up only, nothing is charged.</p></form>`;
+    if (keep.n) $('#o-name').value = keep.n;
+    if (keep.t && [...$('#o-time').options].some(o => o.value === keep.t)) $('#o-time').value = keep.t;
+  };
+  document.addEventListener('click', e => {
+    const t = e.target;
+    if (t.dataset.cat) { cat = t.dataset.cat; render(); return; }
+    const inc = t.closest('[data-inc]'), dec = t.closest('[data-dec]');
+    if (inc) { done = null; cart[inc.dataset.inc] = (cart[inc.dataset.inc] || 0) + 1; render(); return; }
+    if (dec) { const id = dec.dataset.dec; cart[id] = (cart[id] || 0) - 1; if (cart[id] <= 0) delete cart[id]; render(); return; }
+    if (t.closest('#bar')) { $('#sheet').hidden = false; $('#close').focus(); return; }
+    if (t.id === 'close' || t.id === 'sheet') { $('#sheet').hidden = true; return; }
+    if (t.id === 'new') { done = null; cart = {}; render(); $('#sheet').hidden = true; go('shop'); }
+  });
+  document.addEventListener('submit', e => {
+    if (e.target.id !== 'order') return;
+    e.preventDefault();
+    const name = $('#o-name').value.trim();
+    if (!name) { $('#o-err').textContent = 'Add a name so we know whose order it is.'; return; }
+    done = { ref: 'BB-' + Math.floor(1000 + Math.random() * 9000), name, time: $('#o-time').value };
+    cart = {}; render();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#sheet').hidden = true; });
+
+  const hot = window.claude?.hot;
+  hot?.snapshot?.(() => ({ cart, cat }));
+  const start = d => { d = d || {}; if (d.cart) cart = d.cart; if (d.cat) cat = d.cat; render(); };
+  hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
