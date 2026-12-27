@@ -19,7 +19,14 @@ button{font:inherit;cursor:pointer}
 .note{background:#183A2B;color:#F3F1EA;font-size:14px;text-align:center;padding:9px 16px}
 header.nav{background:var(--grn);color:#fff}
 header.nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:12px;flex-wrap:wrap}
-.logo{font-family:"Archivo Black";font-size:26px;letter-spacing:-.5px}.logo span{color:var(--yel)}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Archivo Black";font-size:26px;letter-spacing:-.5px}.logo span{color:var(--yel)}.mark{width:42px;height:42px;flex:none}
+.brand{padding:56px 0;background:var(--card)}
+.brand .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{border-radius:18px;padding:28px 18px;display:grid;place-items:center;gap:6px;text-align:center}
+.tile .mark{width:64px;height:64px}
+.tile b{font-family:"Archivo Black";font-size:28px;letter-spacing:-.5px;line-height:1}.tile small{font-size:13px;font-weight:600;letter-spacing:.02em}
+@media(max-width:860px){.brand .wrap{grid-template-columns:minmax(0,1fr)}}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 .lnk{background:none;border:0;color:#fff;padding:10px 12px;border-radius:10px;min-height:44px}.lnk:hover{background:#fff2}
 .cta{background:var(--yel);color:#14231d;border:0;border-radius:999px;min-height:48px;padding:0 22px;font-weight:700;display:inline-flex;align-items:center}
@@ -76,9 +83,9 @@ input,select{font:16px Archivo;padding:12px 14px;border-radius:12px;border:1px s
 </style>
 </head>
 <body>
-<div class="note">Mock-up for Big Buys by Kindling Studio. Products, prices and the street address are samples to be swapped for yours.</div>
+<div class="note">Mock-up for Big Buys by Kindling Studio. Draft logo included. Products, prices, pictures and the street address are samples to be swapped for yours.</div>
 <header class="nav"><div class="wrap">
-  <div class="logo">BIG <span>BUYS</span></div>
+  <div class="logo"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#FFC629"/><path d="M9 13h5l4.5 17h17l4-12H16" fill="none" stroke="#0F4D3A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 23.5h14" stroke="#E2412E" stroke-width="3.2" stroke-linecap="round"/><circle cx="20.5" cy="36.5" r="3.2" fill="#0F4D3A"/><circle cx="33" cy="36.5" r="3.2" fill="#0F4D3A"/></svg>BIG <span>BUYS</span></div>
   <nav><button class="lnk" data-go="shop">Bulk deals</button><button class="lnk" data-go="how">How it works</button><button class="lnk" data-go="visit">Hours</button><button class="cta" data-go="shop">Shop deals</button></nav>
 </div></header>
 
@@ -109,6 +116,14 @@ input,select{font:16px Archivo;padding:12px 14px;border-radius:12px;border:1px s
   <div><b>Lower prices</b>Buy more at once and pay less per kilo.</div>
   <div><b>Order ahead</b>Build your trolley online and pick it up ready to go.</div>
 </div></div>
+
+<section class="brand" id="logo"><div class="wrap">
+  <div><h2>Your logo, draft one</h2><p style="margin:0;color:var(--mut)">A trolley mark with a bold wordmark, in the shop's yellow and green, so it reads clearly on signs, bags and a phone screen. Easy to tweak once you've had a look.</p></div>
+  <div class="tiles">
+    <div class="tile" style="background:#FFFBEF;color:#0F4D3A"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#FFC629"/><path d="M9 13h5l4.5 17h17l4-12H16" fill="none" stroke="#0F4D3A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 23.5h14" stroke="#E2412E" stroke-width="3.2" stroke-linecap="round"/><circle cx="20.5" cy="36.5" r="3.2" fill="#0F4D3A"/><circle cx="33" cy="36.5" r="3.2" fill="#0F4D3A"/></svg><b>BIG <span style="color:#E2412E">BUYS</span></b><small>BULK FOOD · ALBURY</small></div>
+    <div class="tile" style="background:#0F4D3A;color:#fff"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#FFC629"/><path d="M9 13h5l4.5 17h17l4-12H16" fill="none" stroke="#0F4D3A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 23.5h14" stroke="#E2412E" stroke-width="3.2" stroke-linecap="round"/><circle cx="20.5" cy="36.5" r="3.2" fill="#0F4D3A"/><circle cx="33" cy="36.5" r="3.2" fill="#0F4D3A"/></svg><b>BIG <span style="color:#FFC629">BUYS</span></b><small>BULK FOOD · ALBURY</small></div>
+  </div>
+</div></section>
 
 <section id="shop"><div class="wrap">
   <h2>This week's bulk deals</h2>
